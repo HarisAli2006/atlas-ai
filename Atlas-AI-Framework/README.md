@@ -113,3 +113,21 @@ The automated tests cover multi-step execution, numeric operations, knowledge re
 This is a development framework, not a hardened multi-tenant production service. Long-running custom tools must cooperate with cancellation; do not expose the server directly to the public internet without TLS, additional access controls, logging policies, and rate limiting.
 
 Official integration references: [Ollama chat API](https://docs.ollama.com/api/chat), [n8n HTTP Request node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/).
+
+
+## Original Design & Development Documentation
+
+Atlas originated as an AI orchestration engine built using n8n, JavaScript and Ollama.
+
+The original project documentation covers:
+
+- System architecture and orchestration design
+- LLM-powered decision-making
+- Dynamic tool selection and execution
+- Workflow implementation
+- Testing and development
+- Proposed future capabilities
+
+[View the original project documentation (PDF)](atlas-original-design.pdf)
+
+These notes document the original prototype and proposed roadmap, prior to the rebuilt framework available in this repository.
