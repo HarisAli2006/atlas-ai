@@ -1,0 +1,14 @@
+{
+  "name": "atlas-ai",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first AI tool orchestration engine with n8n integration",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "start": "node src/server.mjs",
+    "demo": "node src/cli.mjs",
+    "test": "node --test",
+    "check": "node --check src/agent.mjs && node --check src/server.mjs && node --check src/models.mjs && node --check src/tools.mjs && node --check src/cli.mjs"
+  }
+}

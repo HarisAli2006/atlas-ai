@@ -1,0 +1,102 @@
+{
+  "name": "Atlas v2 - API Router",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "atlas-v2",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "2df30f71-fd86-4faf-90cd-12ad4c42f87d",
+      "name": "Atlas Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8787/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "goal",
+              "value": "={{ $json.body.goal }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 135000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "4ef41169-4e26-497f-8cb9-556b044c8718",
+      "name": "Call Atlas API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "id": "a018e90d-1690-481d-848c-486851c3300e",
+      "name": "Return Atlas Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        600,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Atlas Webhook": {
+      "main": [
+        [
+          {
+            "node": "Call Atlas API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Atlas API": {
+      "main": [
+        [
+          {
+            "node": "Return Atlas Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
